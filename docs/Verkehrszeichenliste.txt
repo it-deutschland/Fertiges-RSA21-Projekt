@@ -1,0 +1,3 @@
+Verkehrszeichenliste (Platzhalter)
+
+Dieses Blatt sollte die verwendeten Verkehrszeichen mit ID, Beschreibung, Mounting, Anzahl und Bemerkungen listen.

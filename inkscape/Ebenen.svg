@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Beispiel: Ebenen Übersicht -->
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600">
+  <g id="layer_list">
+    <text x="10" y="20">Ebenen:</text>
+    <text x="10" y="40">- Luftbild</text>
+    <text x="10" y="60">- Lageplan</text>
+    <text x="10" y="80">- Fahrbahn</text>
+    <text x="10" y="100">- Gehweg</text>
+    <text x="10" y="120">- Radweg</text>
+    <text x="10" y="140">- Verkehrszeichen</text>
+    <text x="10" y="160">- Leitbaken</text>
+    <text x="10" y="180">- Baken</text>
+    <text x="10" y="200">- Baustelle</text>
+    <text x="10" y="220">- Beschriftung</text>
+    <text x="10" y="240">- Maße</text>
+    <text x="10" y="260">- Legende</text>
+  </g>
+</svg>

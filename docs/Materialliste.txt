@@ -1,0 +1,11 @@
+Materialliste (Platzhalter)
+
+Spalten-Vorschlag:
+- Position
+- Artikel
+- Artikelnummer
+- Menge
+- Einheit
+- Anmerkungen
+
+Hinweis: Im produktiven Paket empfehle ich eine echte .ods-Datei mit Vorlagen/Blättern für Materialliste und Mengenberechnung.

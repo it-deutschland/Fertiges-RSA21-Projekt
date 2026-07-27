@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Inkscape Template mit voreingestellten Ebenen -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="210mm" height="297mm" viewBox="0 0 210 297">
+  <title>RSA-21 Template</title>
+  <g inkscape:groupmode="layer" inkscape:label="Luftbild" id="layer_luftbild"></g>
+  <g inkscape:groupmode="layer" inkscape:label="Lageplan" id="layer_lageplan"></g>
+  <g inkscape:groupmode="layer" inkscape:label="Fahrbahn" id="layer_fahrbahn"></g>
+  <g inkscape:groupmode="layer" inkscape:label="Gehweg" id="layer_gehweg"></g>
+  <g inkscape:groupmode="layer" inkscape:label="Radweg" id="layer_radweg"></g>
+  <g inkscape:groupmode="layer" inkscape:label="Verkehrszeichen" id="layer_verkehrszeichen"></g>
+  <g inkscape:groupmode="layer" inkscape:label="Leitbaken" id="layer_leitbaken"></g>
+  <g inkscape:groupmode="layer" inkscape:label="Baken" id="layer_baken"></g>
+  <g inkscape:groupmode="layer" inkscape:label="Baustelle" id="layer_baustelle"></g>
+  <g inkscape:groupmode="layer" inkscape:label="Beschriftung" id="layer_beschriftung"></g>
+  <g inkscape:groupmode="layer" inkscape:label="Maße" id="layer_masse"></g>
+  <g inkscape:groupmode="layer" inkscape:label="Legende" id="layer_legende"></g>
+</svg>

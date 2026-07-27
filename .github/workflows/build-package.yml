@@ -5,6 +5,12 @@ on:
     branches: [ rsa-21-complete ]
   workflow_dispatch: {}
 
+# Give the workflow explicit permissions so GITHUB_TOKEN can create releases and upload assets
+permissions:
+  contents: write
+  packages: write
+  actions: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -24,7 +30,7 @@ jobs:
     - name: Set up Node (for svgo)
       uses: actions/setup-node@v4
       with:
-        node-version: '18'
+        node-version: '24'
 
     - name: Install Python deps
       run: |
@@ -34,6 +40,10 @@ jobs:
     - name: Install svgo
       run: |
         npm install -g svgo@2
+
+    - name: Generate manifest from Wikimedia Commons
+      run: |
+        python3 scripts/generate_manifest_from_wikimedia.py
 
     - name: Download SVGs from manifest
       run: |
@@ -59,17 +69,8 @@ jobs:
         chmod +x scripts/build_zip.sh
         scripts/build_zip.sh rsa-21-package.zip
 
-    - name: Commit optimized SVGs and generated files back to branch
-      run: |
-        git config user.name "github-actions[bot]"
-        git config user.email "github-actions[bot]@users.noreply.github.com"
-        git add signs/ attributions/ ATTRIBUTIONS.md rsa-21-package.zip || true
-        if git diff --cached --quiet; then
-          echo "No changes to commit"
-        else
-          git commit -m "Add optimized SVGs and generated attributions, build ZIP"
-          git push origin rsa-21-complete
-        fi
+    # NOTE: avoid committing large binary files back to the repo (may hit size limits or require LFS)
+    # We'll create a release and upload the ZIP directly from the runner instead of pushing changes back.
 
     - name: Create Release
       id: create_release

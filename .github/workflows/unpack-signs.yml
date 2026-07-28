@@ -1,0 +1,59 @@
+name: Unpack RSA-21 Package and add SVGs to branch
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [ rsa-21-complete ]
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      with:
+        persist-credentials: true
+        fetch-depth: 0
+
+    - name: Download release ZIP
+      run: |
+        echo "Downloading release asset..."
+        curl -L -o rsa-21-package.zip "https://github.com/it-deutschland/Fertiges-RSA21-Projekt/releases/download/rsa-21-package-10/rsa-21-package.zip"
+
+    - name: Unzip package
+      run: |
+        unzip -q rsa-21-package.zip -d extracted || (echo "unzip failed" && exit 1)
+        ls -la extracted || true
+
+    - name: Collect SVGs
+      run: |
+        mkdir -p all_signs
+        find extracted -type f -iname '*.svg' -exec cp {} all_signs/ \;
+        echo "Found $(ls all_signs | wc -l) SVG files"
+
+    - name: Commit SVGs to new branch
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        git config user.name "github-actions[bot]"
+        git config user.email "github-actions[bot]@users.noreply.github.com"
+        # create or switch to target branch
+        if git show-ref --verify --quiet refs/heads/rsa-21-all-signs; then
+          git checkout rsa-21-all-signs
+        else
+          git checkout -b rsa-21-all-signs
+        fi
+        # place signs under signs/all_svgs/
+        mkdir -p signs/all_svgs
+        rsync -a all_signs/ signs/all_svgs/
+        git add signs/all_svgs || true
+        if git diff --staged --quiet; then
+          echo "No changes to commit"
+        else
+          git commit -m "Add all SVG signs from release rsa-21-package-10"
+          git push origin rsa-21-all-signs
+        fi

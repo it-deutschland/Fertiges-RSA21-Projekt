@@ -1,0 +1,95 @@
+name: Build RSA-21 Package
+
+on:
+  push:
+    branches: [ rsa-21-complete ]
+  workflow_dispatch: {}
+
+# Give the workflow explicit permissions so GITHUB_TOKEN can create releases and upload assets
+permissions:
+  contents: write
+  packages: write
+  actions: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      with:
+        persist-credentials: true
+        fetch-depth: 0
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+
+    - name: Set up Node (for svgo)
+      uses: actions/setup-node@v4
+      with:
+        node-version: '24'
+
+    - name: Install Python deps
+      run: |
+        python -m pip install --upgrade pip
+        pip install requests
+
+    - name: Install svgo
+      run: |
+        npm install -g svgo@2
+
+    - name: Generate manifest from Wikimedia Commons
+      run: |
+        python3 scripts/generate_manifest_from_wikimedia.py
+
+    - name: Download SVGs from manifest
+      run: |
+        python3 scripts/download_signs.py
+
+    - name: Optimize SVGs with svgo
+      run: |
+        if [ -d signs ]; then
+          for f in signs/*.svg; do
+            echo "Optimizing $f"
+            svgo "$f" -o "$f" || echo "svgo failed for $f"
+          done
+        else
+          echo "No signs/ directory found"
+        fi
+
+    - name: Generate attributions
+      run: |
+        python3 scripts/generate_attributions.py
+
+    - name: Build ZIP archive
+      run: |
+        chmod +x scripts/build_zip.sh
+        scripts/build_zip.sh rsa-21-package.zip
+
+    # NOTE: avoid committing large binary files back to the repo (may hit size limits or require LFS)
+    # We'll create a release and upload the ZIP directly from the runner instead of pushing changes back.
+
+    - name: Create Release
+      id: create_release
+      uses: actions/create-release@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        tag_name: rsa-21-package-${{ github.run_number }}
+        release_name: "RSA-21 Free Edition - package ${{ github.run_number }}"
+        body: "Automated package build: optimized SVGs, ODT/FODS templates, attributions and ZIP archive."
+        draft: false
+        prerelease: false
+
+    - name: Upload ZIP to Release
+      uses: actions/upload-release-asset@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        upload_url: ${{ steps.create_release.outputs.upload_url }}
+        asset_path: ./rsa-21-package.zip
+        asset_name: rsa-21-package.zip
+        asset_content_type: application/zip

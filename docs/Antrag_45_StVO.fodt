@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<office:document xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" office:version="1.2">
+  <office:body>
+    <office:text>
+      <text:h text:style-name="Heading_20_1">Antrag auf verkehrsrechtliche Anordnung (§45 StVO)</text:h>
+      <text:p>Antragsteller: ${Antragsteller_Name}</text:p>
+      <text:p>Adresse: ${Antragsteller_Strasse}, ${Antragsteller_Ort}</text:p>
+      <text:p>Kontakt: ${Kontakt_Telefon} / ${Kontakt_Email}</text:p>
+      <text:p>Maßnahme-Titel: ${Massnahme_Titel}</text:p>
+      <text:p>Beschreibung:</text:p>
+      <text:p>${Massnahme_Beschreibung}</text:p>
+      <text:p>Zeitraum: von ${Zeitraum_Beginn} bis ${Zeitraum_Ende}</text:p>
+      <text:p>Betroffene Fahrstreifen: ${Betroffene_Fahrstreifen}</text:p>
+      <text:p>Verkehrszeichenliste-Referenz: ${Verkehrszeichenliste_Ref}</text:p>
+      <text:p>Bemerkungen: ${Bemerkungen}</text:p>
+      <text:p>Unterschrift: ____________________________</text:p>
+    </office:text>
+  </office:body>
+</office:document>

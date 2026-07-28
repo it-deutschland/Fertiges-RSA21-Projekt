@@ -1,0 +1,9 @@
+# signs_manifest.csv
+# Format: id,name,source_url,filename
+# Populate this file with the URLs of the official/public-domain SVGs (e.g. from Wikimedia Commons or a govt. repository).
+# Example rows (fill to ~1000 entries or provide a source list that the script can parse):
+id,name,source_url,filename
+1001,Verbot der Einfahrt,https://upload.wikimedia.org/wikipedia/commons/4/4b/Zeichen_267.svg,267_verbot_einfahrt.svg
+1002,Halt,https://upload.wikimedia.org/wikipedia/commons/7/79/Zeichen_206.svg,206_halt.svg
+1003,Vorfahrt gewähren,https://upload.wikimedia.org/wikipedia/commons/5/5d/Zeichen_205.svg,205_vorfahrt.svg
+# Add the rest of the signs here or provide a list from vzkat.de
